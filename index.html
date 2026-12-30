@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Cuentas</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <header class="header">
+    <h1>Control de Cuentas</h1>
+    <span id="redBadge" class="badge">En línea</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Registrar Factura</h2>
+      <form id="facturaForm">
+        <label for="foto">Foto de la factura</label>
+        <input type="file" id="foto" accept="image/*" capture="environment" required />
+        <img id="preview" alt="Vista previa" />
+
+        <label for="fecha">Fecha</label>
+        <input type="date" id="fecha" required />
+
+        <label for="proveedor">Proveedor / Lugar</label>
+        <input type="text" id="proveedor" placeholder="Ej: Homecenter, Ferretería..." required />
+
+        <label for="categoria">Categoría</label>
+        <select id="categoria">
+          <option value="Materiales">Materiales</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Alimentación">Alimentación</option>
+          <option value="Viaticos">Viaticos</option>
+          <option value="Deudas">Deudas</option>
+          <option value="Servicios">Servicios</option>
+          <option value="Maquinaria">Maquinaria</option>
+          <option value="Otros">Otros</option>
+        </select>
+
+        <label for="valor">Valor (COP)</label>
+        <input type="number" id="valor" placeholder="Ej: 45000" required />
+
+        <label for="motivo">Motivo / Detalle</label>
+        <textarea id="motivo" placeholder="Describe en qué se gastó..." required></textarea>
+
+        <button type="submit" class="btn btn-primary" id="btnGuardar">Guardar factura</button>
+        <div id="status" class="status"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Historial local</h2>
+      <div id="lista">No hay facturas registradas aún.</div>
+      <button type="button" class="btn btn-secondary" id="btnSincronizar" style="display:none;">
+        Subir pendientes a Google Drive
+      </button>
+      <button type="button" class="btn btn-outline" id="btnExcel">Descargar Excel (.xlsx)</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
